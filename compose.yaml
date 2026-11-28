@@ -1,0 +1,13 @@
+services:
+  api:
+    build: ./services/api
+    ports:
+      - '127.0.0.1:8080:8080'
+    environment:
+      REVIEW_SERVICE_URL: http://reviewer:8000
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+  reviewer:
+    build: ./services/reviewer
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
